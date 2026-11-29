@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="referrer" content="no-referrer">
+  <title>회원 로그인 | HYRAM GOLF</title>
+  <link rel="stylesheet" href="auth/auth.css">
+  <link rel="stylesheet" href="brand-logo.css">
+</head>
+<body>
+  <header><a href="./"><img class="hyram-brand-logo" src="images/hyram-signature.svg" width="200" height="55" alt="하람골프"></a></header>
+  <main><section class="panel">
+    <h1>회원 로그인</h1>
+    <p id="status" class="status" role="status">인증 서비스 연결 중입니다.</p>
+    <noscript>회원 서비스를 이용하려면 자바스크립트를 켜 주세요.</noscript>
+    <form method="post" data-mode="login"><fieldset disabled>
+      <label>이메일<input id="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <label>비밀번호<input id="password" type="password" autocomplete="current-password" required></label>
+
+      <button type="submit">회원 로그인</button>
+    </fieldset></form>
+    <button id="logout" type="button" hidden>로그아웃</button>
+    <nav class="navlinks"><a href="signup.html">회원가입</a><a href="./">홈으로</a><a href="login.html">관리자 로그인</a></nav>
+  </section></main>
+  <script type="module" src="auth/member.mjs"></script>
+</body></html>
