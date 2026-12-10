@@ -25,11 +25,11 @@
     if (brand) {
       const logo = document.createElement('img');
       logo.className = 'customer-brand-logo site-brand-mark hyram-brand-logo';
-      logo.src = 'images/hyram-signature-light.svg';
-      logo.alt = '하람골프 · HYRAM GOLF';
+      logo.src = 'images/hyram-signature-light.svg?v=20261210-brand';
+      logo.alt = '하이람골프 · HYRAM GOLF';
       logo.width = 200; logo.height = 55;
       brand.replaceChildren(logo);
-      brand.setAttribute('aria-label', '하람골프 홈');
+      brand.setAttribute('aria-label', '하이람골프 홈');
     }
     const favicon = document.querySelector('link[rel="icon"]');
     if (favicon) favicon.href = 'images/hyram-friendly-mark.svg';
@@ -92,16 +92,16 @@
   consult.setAttribute('aria-labelledby', 'customer-consult-title');
   renderStatic(consult, `
     <div class="customer-wrap customer-consult-grid">
-      <div class="customer-consult-copy"><h2 id="customer-consult-title">하람골프 상담</h2>
-        <p>문의 내용을 복사해 카카오톡 오픈채팅에서 보내주세요. 전화로도 문의하실 수 있습니다.</p>
-        <a class="customer-phone" href="tel:01096958222">전화로 문의하기 <span>010-9695-8222</span></a>
+      <div class="customer-consult-copy"><h2 id="customer-consult-title">피팅·레슨 문의</h2>
+        <p>피팅은 현재 클럽과 자주 나오는 구질을, 레슨은 구력과 희망 일정을 알려주시면 상담에 도움이 됩니다.</p>
+        <a class="customer-phone" href="tel:01096958222">대표 상담 전화 <span>010-9695-8222</span></a>
       </div>
       <div class="customer-form-panel">
         <form id="customer-form">
-          <label for="customer-kind">무엇이 궁금하세요?</label>
+          <label for="customer-kind">문의 유형</label>
           <select id="customer-kind" name="kind"><option>레슨</option><option>피팅</option><option>클럽 구매</option><option>중고 판매</option><option>기타 문의</option></select>
-          <label for="customer-message">궁금한 내용 <span class="customer-optional">선택</span></label>
-          <textarea id="customer-message" name="message" maxlength="1000" rows="3" aria-describedby="customer-message-help" placeholder="예: 골프가 처음인데 레슨을 받아보고 싶어요."></textarea>
+          <label for="customer-message">문의 내용 <span class="customer-optional">선택</span></label>
+          <textarea id="customer-message" name="message" maxlength="1000" rows="3" aria-describedby="customer-message-help" placeholder="예: 드라이버가 오른쪽으로 자주 밀립니다. 현재 쓰는 샤프트부터 점검받고 싶습니다."></textarea>
           <p id="customer-message-help" class="customer-help">이름·전화번호·주소 등 개인정보는 적지 마세요.</p>
           <button class="customer-primary" type="submit">상담 내용 준비하기 <span aria-hidden="true">→</span></button>
         </form>
@@ -112,7 +112,7 @@
           <a class="customer-primary customer-chat" href="${kakao}" target="_blank" rel="noopener noreferrer">카카오톡 열고 직접 보내기 ↗</a>
         </div>
         <p id="customer-status" class="customer-status" role="status" aria-live="polite"></p>
-        <p class="customer-help customer-disclosure">연결되는 곳은 그룹 오픈채팅이에요. 개인정보는 올리지 마세요. 이 화면에서는 내용이 저장·전송되지 않으며, 결제나 예약이 확정되지 않아요.</p>
+        <p class="customer-help customer-disclosure">작성한 내용은 카카오톡 그룹 오픈채팅에서 직접 보내야 전달됩니다. 방문 일정은 상담 후 확정됩니다.</p>
       </div>
     </div>`);
   const oldConsult = document.getElementById('reserve');
@@ -138,7 +138,7 @@
   });
   document.getElementById('customer-form').addEventListener('submit', event => {
     event.preventDefault();
-    draft.value = `[하람골프 상담 문의]\n상담 주제: ${kind.value}\n${message.value.trim() || '상담 가능한 내용과 이용 방법을 알고 싶어요.'}`;
+    draft.value = `[하이람골프 상담 문의]\n상담 주제: ${kind.value}\n${message.value.trim() || '상담 가능한 내용과 이용 방법을 알고 싶어요.'}`;
     panel.hidden = false;
     status.textContent = '내용을 준비했어요. 복사한 뒤 카카오톡에서 직접 보내주세요. 아직 접수된 상태는 아니에요.';
     draft.focus({preventScroll: true});

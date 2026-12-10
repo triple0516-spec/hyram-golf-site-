@@ -16,3 +16,16 @@
   #main-content .customer-path { padding-block: .875rem; }
   #main-content .customer-consult-copy h2 { margin-bottom: .65rem; }
 }
+
+#main-content .customer-consult { background: #eef2ed; border-block: 1px solid #d5ded4; padding-block: clamp(2.25rem, 5vw, 4.5rem); }
+#main-content .customer-consult-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(1.25rem, 5vw, 4rem); }
+#main-content .customer-consult-copy { border-top: 2px solid #214735; padding-top: 1.1rem; }
+#main-content .customer-consult-copy h2 { margin-top: 0; line-height: 1.18; }
+#main-content .customer-consult-copy > p { max-width: 32ch; line-height: 1.75; }
+#main-content .customer-form-panel { border-radius: 8px; box-shadow: none; }
+#main-content .customer-form-panel :is(select, textarea) { border-radius: 5px; }
+@media (max-width: 780px) {
+  #main-content .customer-consult-grid { grid-template-columns: minmax(0, 1fr); }
+  .customer-entry-enabled .hc-launcher { min-height: 44px; min-width: 44px; padding: 6px; justify-content: center; }
+  .customer-entry-enabled .hc-launcher .hc-spark { margin: 0; }
+}
