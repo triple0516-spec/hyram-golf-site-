@@ -1,0 +1,18 @@
+/* Homepage typography, service cards and booking controls. */
+#main-content { --home-paper: #fbfaf6; --home-ink: #17352a; --home-rule: #d5ded4; }
+#main-content .expert-hero { background: var(--home-paper); }
+#main-content .expert-hero .expert-copy h1 { line-height: 1.12; }
+#main-content :is(.customer-start, .customer-consult) { --ce-ground: #f3f4ee; --ce-paper: var(--home-paper); }
+#main-content .customer-path { border-color: var(--home-rule); padding-block: 1.125rem; }
+#main-content .customer-path:hover { background: #edf2e9; border-color: #789584; }
+#main-content .expert-visual-eyebrow { display: none; }
+#main-content .quick a b { color: inherit; }
+#main-content .quick a:has(> .gold) { background: #18362b; color: #f9faf6; }
+#main-content .quick a:has(> .gold) span { color: #e0e8de; }
+#main-content .quick a:has(> .gold) .gold { color: #e1ca95; }
+#membership :is(.tier, .tier-badge) { box-shadow: none; }
+#membership .tier-badge { letter-spacing: normal; }
+@media (max-width: 600px) {
+  #main-content .customer-path { padding-block: .875rem; }
+  #main-content .customer-consult-copy h2 { margin-bottom: .65rem; }
+}
