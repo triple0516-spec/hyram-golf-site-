@@ -100,7 +100,7 @@
         <h2 id="customer-consult-title">어려운 용어 대신,<br>궁금한 것부터요.</h2>
         <p>이름이나 연락처를 적지 않아도 돼요.<br>내용을 준비하고 카카오톡에서 직접 보내주세요.</p>
         <ol><li>상담 주제 고르기</li><li>궁금한 내용 준비하기</li><li>카카오톡에서 직접 보내기</li></ol>
-        <a class="customer-phone" href="tel:01031316436">전화로 문의하기 <span>010-3131-6436</span></a>
+        <a class="customer-phone" href="tel:01096958222">전화로 문의하기 <span>010-9695-8222</span></a>
       </div>
       <div class="customer-form-panel">
         <form id="customer-form">
