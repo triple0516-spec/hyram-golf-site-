@@ -35,3 +35,11 @@
 .plan-card h3{margin-top:0}.plan-card p{font-size:14px}.plan-note{color:#64715c;font-size:12px!important}.plan-policy{display:inline-block;margin:16px 0 0 16px;font-size:13px;min-height:44px;padding:10px 0}
 @media(max-width:790px){.hero-photo{max-width:340px;margin:0 auto;padding-top:20px}.hero-photo img{width:min(100%,220px);height:auto;min-height:0;max-height:none;object-fit:contain}.plan-card{grid-template-columns:1fr;gap:16px;padding:24px}.lesson-plan{padding-top:36px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Match the homepage professional portrait treatment without altering the person. */
+.hero-photo { background:linear-gradient(145deg,#233a30,#101f19); border:1px solid #8b7850; border-radius:12px; box-shadow:0 16px 36px #091b1533; }
+.hero-photo img { width:min(100%,310px); height:auto; min-height:0; max-height:none; object-fit:contain; border-radius:5px; filter:contrast(1.04) saturate(.92); }
+.hero-photo-caption { border-top:1px solid #8b7850; margin-top:18px; }
+.hero-photo-caption span { color:#e1e5db; }
+.hero-photo-caption strong { color:#ead5a4; }
+@media(max-width:790px){.hero-photo img{width:min(100%,280px);height:auto;}}

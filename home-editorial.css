@@ -29,3 +29,18 @@
   .customer-entry-enabled .hc-launcher { min-height: 44px; min-width: 44px; padding: 6px; justify-content: center; }
   .customer-entry-enabled .hc-launcher .hc-spark { margin: 0; }
 }
+
+/* Professional team hierarchy and portrait presentation. */
+#lesson-pro { scroll-margin-top: 96px; }
+#main-content .lesson-pro-portrait { background: linear-gradient(145deg,#233a30,#101f19)!important; border:1px solid #8b7850; padding:clamp(18px,3vw,30px)!important; border-radius:12px; align-self:center; box-shadow:0 16px 36px #091b1533; }
+#main-content .lesson-pro-portrait img { width:min(100%,310px)!important; height:auto!important; min-height:0!important; max-height:none!important; object-fit:contain!important; border-radius:5px!important; filter:contrast(1.04) saturate(.92); }
+#main-content .lesson-pro-portrait figcaption { position:static; width:100%; text-align:center; background:none; padding:20px 0 0; border-top:1px solid #8b7850; margin-top:18px; }
+#main-content .lesson-pro-portrait figcaption strong { color:#ead5a4; font-size:clamp(19px,2.3vw,25px); }
+#main-content .lesson-pro-portrait figcaption span { color:#e1e5db; }
+#master-fitter { scroll-margin-top:96px; }
+#master-fitter .master-profile { max-width:320px; margin:24px 0 18px; border:1px solid #d5ded4; border-radius:10px; overflow:hidden; background:#17352a; }
+#master-fitter .master-profile img { width:100%; height:auto; display:block; }
+#master-fitter .master-profile figcaption { display:grid; gap:5px; padding:15px 18px; }
+#master-fitter .master-profile strong { color:#ead5a4; font-family:Georgia,serif; letter-spacing:.08em; font-size:20px; }
+#master-fitter .master-profile span { color:#e1e5db; font-size:10px; letter-spacing:.1em; }
+@media(max-width:800px) { #master-fitter .master-profile { max-width:280px; } #main-content .lesson-pro-portrait { max-width:360px; } }
