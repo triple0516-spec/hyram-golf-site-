@@ -1,4 +1,4 @@
-import {getClient} from './client.mjs';
+import {getClient} from './customer-client.mjs';
 const el=id=>document.getElementById(id);
 const form=el('reservation-form'), fields=form.querySelector('fieldset'), status=el('status');
 const labels={requested:'신청 접수',confirmed:'확정',declined:'거절',cancelled:'취소'};
