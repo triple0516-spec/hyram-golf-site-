@@ -15,14 +15,15 @@
     <h1>회원 로그인</h1>
     <p id="status" class="status" role="status">인증 서비스 연결 중입니다.</p>
     <noscript>회원 서비스를 이용하려면 자바스크립트를 켜 주세요.</noscript>
-    <form method="post" data-mode="login"><fieldset disabled>
+    <section id="social-auth" class="social-auth" aria-labelledby="social-title"><h2 id="social-title">간편로그인</h2><p class="note">기존 계정으로 간편하게 시작하세요.</p><div class="social-options"><button type="button" data-provider="kakao" disabled>카카오 계정으로 계속하기</button><button type="button" data-provider="google" disabled>Google 계정으로 계속하기</button><button type="button" data-provider="naver" disabled>네이버 계정으로 계속하기</button></div><p id="social-status" class="note" role="status" aria-live="polite">간편로그인 준비 중입니다. 이메일 로그인은 기존 방식으로 이용해 주세요.</p></section><form method="post" data-mode="login"><fieldset disabled>
       <label>이메일<input id="email" type="email" autocomplete="email" required maxlength="254"></label>
       <label>비밀번호<input id="password" type="password" autocomplete="current-password" required></label>
 
       <button type="submit">회원 로그인</button>
     </fieldset></form>
     <button id="logout" type="button" hidden>로그아웃</button>
-    <nav class="navlinks"><a href="signup.html">회원가입</a><a href="./">홈으로</a><a href="login.html">관리자 로그인</a></nav>
+    <nav class="navlinks"><a href="my-reservations.html">내 예약 내역</a><a href="signup.html">회원가입</a><a href="./">홈으로</a><a href="login.html">관리자 로그인</a></nav>
   </section></main>
   <script type="module" src="auth/member.mjs"></script>
+  <script type="module" src="auth/social-login.mjs"></script>
 </body></html>

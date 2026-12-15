@@ -38,7 +38,7 @@ header{position:relative!important;top:auto!important}header .wrap{min-height:62
 .care-bottom{line-height:1.75}
 @media(max-width:690px){.product{padding:14px!important}.product .hyram-as{margin:12px 0}.product .price{margin:12px 0}.care-heading p{font-size:13px}.care-grid article:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.product,.care-grid article{transition:none}}
-</style><link rel="stylesheet" href="chat-widget.css">
+</style><link rel="stylesheet" href="chat-widget.css?v=20261215a">
 <meta name="description" content="브랜드·클럽 종류·상태별로 살펴보는 하이람골프 클럽 카탈로그. 샤프트와 길이 옵션을 비교하고 재고·최종 견적을 상담하세요.">
 <link rel="canonical" href="https://hyramgolf.kr/catalog.html">
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="HYRAM GOLF"><meta property="og:title" content="골프클럽 카탈로그 | HYRAM GOLF 하이람골프"><meta property="og:description" content="브랜드·클럽 종류·상태별로 살펴보는 하이람골프 클럽 카탈로그. 샤프트와 길이 옵션을 비교하고 재고·최종 견적을 상담하세요."><meta property="og:url" content="https://hyramgolf.kr/catalog.html">
@@ -57,4 +57,4 @@ function filter(){const [q,b,t,c]=fields.map(x=>x.value.toLowerCase().trim());le
 function updateOptions(){document.querySelectorAll('.product').forEach(card=>{let badge=card.querySelector('.shaft-option');if(!badge){badge=document.createElement('div');badge.className='shaft-option meta';card.querySelector('.warranty').after(badge)}const v=surcharge(card.dataset.type,shaft.value);badge.textContent=(shaft.value?'샤프트: '+shaft.value+' · ':'')+v.label+(v.amount?' +'+v.amount.toLocaleString('ko-KR')+'원':v.amount===null?' · 금액 확인 필요':'')+(length.value?' · 희망 완성길이 '+length.value+'인치':'')})}
 fields.forEach(el=>el.addEventListener('input',filter));shaft.addEventListener('change',updateOptions);length.addEventListener('input',updateOptions);filter();updateOptions();
 document.querySelectorAll('.inquire').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('.product'),v=surcharge(card.dataset.type,shaft.value),inch=length.value;if(inch&&(!Number.isFinite(Number(inch))||Number(inch)<30||Number(inch)>48||Math.abs(Math.round(Number(inch)*4)-Number(inch)*4)>0.00001)){alert('길이는 30~48인치 사이에서 0.25인치 단위로 입력해 주세요.');return;}const msg=btn.dataset.model+' / '+btn.dataset.kind+' / 샤프트: '+(shaft.value||'순정')+' / '+v.label+(v.amount?' +'+v.amount.toLocaleString('ko-KR')+'원':v.amount===null?' (가격 확인 필요)':'')+' / 희망 완성길이: '+(inch?inch+'인치':'기본')+' / 최종 작업 가능 여부 확인 필요';try{sessionStorage.setItem('hyram_product_inquiry',msg);}catch{alert('브라우저 저장이 제한되어 상품 정보를 자동으로 전달할 수 없습니다. 모델명을 메모한 뒤 상담해 주세요.');}location.href='index.html#reserve'}));
-</script><script src="chat-widget.js?v=20261020b" defer></script></body></html>
+</script><script src="chat-widget.js?v=20261215a" defer></script></body></html>
