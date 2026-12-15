@@ -28,6 +28,36 @@ var input=root.querySelector('#hc-input');
 var send=root.querySelector('#hc-send');
 if(endpoint){root.querySelector('#hc-mode').textContent='AI 연결 설정';root.querySelector('#hc-mode-text').textContent='AI 서버 응답을 확인하며 상담합니다';}
 var consultationState=null;
+var recentTopic=null;
+function naturalTurn(message,state,previousTopic){
+ const m=String(message||'').trim().toLowerCase().replace(/[\s,.!?~…ㅋㅎ]+/g,'');
+ const topic=/(레슨|강습|수업)/.test(m)?'lesson':/(피팅|피터)/.test(m)?'fitting':/(중고|매입|보상판매)/.test(m)?'used':/(부킹|골프장|티타임)/.test(m)?'booking':/(멤버십|실버|골드|회원권)/.test(m)?'member':/(드라이버|아이언|퍼터|웨지|클럽|샤프트)/.test(m)?'club':null;
+ const ctx=topic||state?.topic||previousTopic;
+ const a=(text,t=ctx,link)=>({text,topic:t||null,link});
+ if(/^(안녕(하세요|하세용|하십니까)?|하이|헬로|hi|hello|반가워(요)?)$/.test(m))return a('안녕하세요! 하이람골프입니다. 골프에 관해 궁금한 점이 있으세요? 편하게 말씀해 주세요.');
+ if(/^(감사(합니다|해요|해)?|고마워(요|용)?|땡큐|thanks|ㄱㅅ)$/.test(m))return a('천만에요! 더 궁금한 점이 있으시면 편하게 물어보세요.');
+ if(/^(누구(세요|야|에요|예요)?|너뭐야|챗봇이야|ai야|사람이야)$/.test(m))return a('저는 하이람골프 자동 상담 도우미예요. 레슨, 피팅, 클럽 구매와 예약에 관한 기본 상담을 도와드려요.');
+ if(/^(뭐물어봐도돼|질문(해도돼|해도되나요|있어요)|궁금한게있어요|문의요|상담가능(해요|한가요)?|상담좀(요)?|저기요|여보세요)$/.test(m))return a('그럼요. 어떤 점이 궁금하세요? 편하게 말씀해 주세요.');
+ if(/^(잘가|안녕히계세요|다음에(올게|문의할게)(요)?|수고(하세요|해요|했어요)?)$/.test(m))return a('찾아주셔서 감사합니다. 다음에도 편하게 찾아주세요!');
+ if(/^(네|넵|넹|예|응|ㅇㅇ|그래(요)?|알겠(습니다|어요|어)|알았(어요|어)|오케이|ok|좋아요|좋아|그렇군요|아하|맞아요|맞아)$/.test(m))return a(state&&state.answers.length<3?'네, 좋아요. 앞서 여쭤본 내용도 편하게 알려주시면 이어서 도와드릴게요.':'네, 알겠습니다. 더 궁금한 점이 있으세요?');
+ if(/^(아니(요|에요|예요)?|ㄴㄴ|괜찮아요|됐어요|됐어)$/.test(m))return a('알겠습니다. 다른 궁금한 점이 생기면 말씀해 주세요.');
+ if(/(대답을못|말이안통|답답|이해못|무슨말|뭔소리|뭐라는)/.test(m))return a('원하시는 답을 드리지 못했네요. 죄송해요. 궁금하신 내용을 다시 말씀해 주시면 그 질문부터 확인할게요.');
+ if(/(환불|취소|해지|개인정보|비밀번호|로그인|회원가입|계좌이체|결제방법)/.test(m))return null;
+ if(/(연습장|타석|시설).*(포함|별도|이용료|돈)/.test(m)&&ctx==='lesson')return a('연습장 이용료는 월 레슨비에 포함되지 않아요. 시설 이용료는 별도예요.');
+ if(/(몇번|몇회|주몇|몇분|몇시간|시간얼마|한번에얼마나)/.test(m)&&ctx==='lesson')return a('안내 기준으로 주 2~3회, 한 번에 60분이에요. 월 총횟수와 보강 일정은 신청 전에 확인해요.');
+ if(/(얼마|가격|비용|요금|레슨비|수강료|돈들|무료|유료|공짜|비싸)/.test(m)&&!/(예산|만원|원정도|원까지|원대|내외)/.test(m)){
+  if(ctx==='lesson')return a('박형규 프로 월 레슨 안내가는 30만원이에요. 주 2~3회, 회당 60분이고 연습장 이용료는 별도예요. 총횟수와 일정은 신청 전에 확인해요.',ctx,{url:'lesson.html#lesson-plan',label:'레슨 안내'});
+  if(ctx==='fitting')return a('기본 피팅 상담은 무료예요. 실제 측정이나 클럽 작업, 부품 비용은 별도 안내해 드려요.');
+  if(ctx==='member')return a('실버는 월 9,900원(베타), 골드는 월 29,900원(상담 가능)이에요. 프리미엄·VIP는 별도 문의가 필요해요. 온라인 자동결제는 아직 준비 중이에요.');
+  if(['used','club','booking'].includes(ctx))return a('정확한 금액은 실시간 조회가 어려워요. '+(ctx==='booking'?'희망 골프장과 날짜를 알려주시겠어요?':'어떤 모델을 알아보고 계신가요?'));
+  return a('어떤 비용이 궁금하세요? 레슨비, 피팅 비용, 클럽 가격 중 말씀해 주세요.');
+ }
+ if(/(어디|위치|주소|찾아가|장소)/.test(m)&&!/(골프장|부킹|상품|배송)/.test(m))return a('레슨 안내 장소는 부산 강서구 명지국제8로10번길 38, 플러스시네마 6층 610호 SG GOLF Field 명지스크린이에요. 방문 전 일정을 확인해 주세요.',ctx,{url:'lesson.html#lesson-place',label:'레슨 장소'});
+ if(/(몇시까지|영업시간|운영시간|상담시간|지금영업)/.test(m))return a('상담 접수 안내는 매일 밤 10시까지예요. 실제 방문과 레슨은 예약제로 운영해요.');
+ if(/(초보|골린이|입문|처음).*(가능|돼|되나요|받을|괜찮)/.test(m))return a('물론이죠. 처음 시작하시는 분도 상담할 수 있어요. 클럽을 가지고 계신지, 골프 경험이 어느 정도인지 알려주시면 도와드릴게요.','lesson');
+ if(/(슬라이스|훅|뒤땅|탑볼|생크).*(왜|원인|고치|어떡|어떻게|나요|나와|나요|나는데|나요|심해)/.test(m)||/^(슬라이스|훅|뒤땅|탑볼|생크)$/.test(m))return a('그런 미스샷은 타점, 클럽 페이스, 스윙 궤도 등 여러 원인에서 생길 수 있어요. 드라이버에서 주로 나오나요, 아이언에서도 나오나요?','fitting');
+ return null;
+}
 function consultTurn(message,state,startTopic) {
   const m=String(message||'').trim().slice(0,500);
   const flows={
@@ -112,6 +142,7 @@ function append(text,who,link){
 function quick(topic){
  var t=topics[topic];if(!t)return;
  append(t.title,'user');
+ recentTopic=topic;
  var guided=consultTurn('',consultationState,topic);
  if(guided){consultationState=guided.state;append(guided.text,'bot',guided.link);return;}
  consultationState=null;append(t.text,'bot',{url:t.url,label:t.label});
@@ -152,8 +183,10 @@ form.addEventListener('submit',async function(e){
  input.value='';
  if(/\b(?:\d[ -]?){9,19}\b|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(message)){append('개인정보 보호를 위해 연락처·이메일·결제번호를 입력하지 말아 주세요. 해당 내용을 제외하고 다시 질문해 주세요.','bot');return;}
  append(message,'user');
+ var natural=naturalTurn(message,consultationState,recentTopic);
+ if(natural){recentTopic=natural.topic||recentTopic;append(natural.text,'bot',natural.link);return;}
  var guided=consultTurn(message,consultationState);
- if(guided){consultationState=guided.state;append(guided.text,'bot',guided.link);return;}
+ if(guided){consultationState=guided.state;recentTopic=guided.state?.topic||null;append(guided.text,'bot',guided.link);return;}
  if(/(운영시간|영업시간|몇시|몇 시|상담시간)/.test(message)){append('상담 접수 안내는 매일 22:00까지입니다. 실제 방문·레슨은 사전 예약제이며 답변 시간은 운영 상황에 따라 달라질 수 있습니다.','bot',{url:'faq.html',label:'방문·운영 안내'});return;}
  if(/(위치|주소|찾아가|어디에|어디야)/.test(message)){append('레슨 안내 장소는 SG GOLF Field 명지스크린, 부산 강서구 명지국제8로10번길 38 플러스시네마 6층 610호입니다. 사업자등록 주소와는 별도이며 방문 전 일정을 확인해 주세요.','bot',{url:'lesson.html#lesson-place',label:'레슨 장소 확인'});return;}
  if(/(결제방법|결제는|계좌이체|온라인결제|카드결제)/.test(message)){append('거래 조건 확정 후 계좌이체·현장 결제 가능 방법을 개별 안내합니다. 사이트 온라인 즉시결제는 현재 준비 중이며, 카드정보를 이 채팅창에 입력하지 마세요.','bot',{url:'faq.html',label:'결제 안내 확인'});return;}
@@ -165,9 +198,10 @@ form.addEventListener('submit',async function(e){
  var matched=lookupKnowledge(message);
  if(matched){append(matched.answer,'bot',{url:matched.url,label:matched.label||matched.title});return;}
  var fallback=chooseTopic(message);
+ if(fallback)recentTopic=fallback;
  if(!endpoint){
   if(fallback){var next=consultTurn('',consultationState,fallback);if(next){consultationState=next.state;append(next.text,'bot',next.link);}else{var t=topics[fallback];append(t.text,'bot',{url:t.url,label:t.label});}}
-  else append('레슨비, 환불, 준비물, 피팅, 부킹처럼 궁금한 항목을 조금 더 구체적으로 알려주세요. 기본 안내를 먼저 도와드리고 필요한 경우 담당 상담으로 연결합니다.','bot',{url:'https://open.kakao.com/o/gaQIRfSi',label:'카카오 직원 상담'});
+  else append('제가 아직 그 질문을 정확히 이해하지 못했어요. 골프 레슨이나 장비, 예약 중 어떤 내용인지 조금만 더 알려주시겠어요?','bot');
   return;
  }
  send.disabled=true;
