@@ -144,7 +144,7 @@ jobs:
               if ! curl -L --fail --silent --show-error --max-time 20 "https://hyramgolf.kr/$asset?release=${GITHUB_SHA}" -o "$tmpdir/$asset" || ! cmp --silent "$asset" "$tmpdir/$asset"; then ok=0; fi
             done
             for hostname in hyramgolf.kr www.hyramgolf.kr; do
-              if ! curl -L --fail --silent --show-error --max-time 20 "https://$hostname/?release=${GITHUB_SHA}" -o "$tmpdir/home.html" || ! grep -Fq 'customer-entry.js?v=20261101' "$tmpdir/home.html" || ! grep -Fq '하람골프 · HYRAM GOLF' "$tmpdir/home.html"; then ok=0; fi
+              if ! curl -L --fail --silent --show-error --max-time 20 "https://$hostname/?release=${GITHUB_SHA}" -o "$tmpdir/home.html" || ! grep -Fq 'customer-entry.js?v=20261210-brand' "$tmpdir/home.html" || ! grep -Fq '하이람골프 · HYRAM GOLF' "$tmpdir/home.html"; then ok=0; fi
             done
             rm -rf "$tmpdir"
             if [[ "$ok" == 1 ]]; then echo 'PASS: official domains serve reviewed entry UI and byte-matching logo assets'; break; fi
