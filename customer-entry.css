@@ -78,3 +78,9 @@
  .customer-entry-enabled #hc-widget{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 180px)!important}
 }
 @media(prefers-reduced-motion:reduce){.customer-entry-enabled{scroll-behavior:auto}.customer-entry-enabled *{scroll-behavior:auto!important;transition:none!important}}
+
+/* 1-tap consultation actions (2026-12-27) */
+.customer-entry-enabled #customer-sms{margin:0 0 10px}
+.customer-entry-enabled #customer-copy,
+.customer-entry-enabled #customer-tel{text-decoration:none}
+.customer-entry-enabled .customer-consult-copy .customer-ig{display:flex;width:max-content;max-width:100%;margin-top:6px}

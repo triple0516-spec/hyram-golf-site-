@@ -44,3 +44,72 @@
 #master-fitter .master-profile strong { color:#ead5a4; font-family:Georgia,serif; letter-spacing:.08em; font-size:20px; }
 #master-fitter .master-profile span { color:#e1e5db; font-size:10px; letter-spacing:.1em; }
 @media(max-width:800px) { #master-fitter .master-profile { max-width:280px; } #main-content .lesson-pro-portrait { max-width:360px; } }
+
+/* TrackMan 4 · 타사 대비 차별점 · 상담 1-tap CTA (2026-12-27) */
+.why-hyram{background:radial-gradient(circle at 82% 8%,#2b4a38 0,transparent 46%),linear-gradient(135deg,#0e2119 0%,#173425 58%,#0c1c15 100%);color:#f3f5ef;padding:64px 0 58px;border-top:1px solid #0a1811;border-bottom:1px solid #0a1811}
+.why-hyram .w{max-width:1120px;margin:auto;padding:0 20px}
+.why-kicker{display:block;color:#d8c18a;font-size:11px;font-weight:900;letter-spacing:.16em}
+.why-head h2{font-family:Georgia,"Noto Serif KR",serif;font-size:clamp(28px,3.6vw,44px);line-height:1.28;letter-spacing:-.04em;margin:12px 0 10px;color:#f7f3e6;overflow-wrap:keep-all}
+.why-head h2 em{font-style:normal;color:#dfc48e}
+.why-head p{color:#b9c9bd;font-size:14px;line-height:1.8;margin:0 0 26px;max-width:680px}
+.why-rows{border:1px solid #35553f;border-radius:16px;overflow:hidden;background:#0b1c14cc;box-shadow:0 18px 44px #05120b55}
+.why-row{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.2fr);align-items:stretch;border-top:1px solid #264233}
+.why-row:first-child{border-top:0}
+.why-row>span{min-width:0;padding:17px 18px;font-size:13px;line-height:1.65;color:#c3d0c6;overflow-wrap:anywhere;word-break:keep-all}
+.why-headrow{background:#16301f}
+.why-headrow>span{color:#d8c18a;font-size:11px;letter-spacing:.08em;font-weight:900;padding:12px 18px}
+.why-us-head{color:#f3deb0!important}
+.why-label{font-weight:900;color:#f4efe0!important;background:#10261a;display:flex;align-items:center}
+.why-them{color:#a9bcae!important}
+.why-ours{background:#173624;color:#eef3ec!important;border-left:1px solid #3a5c45}
+.why-ours strong{display:block;color:#f5e2b4;font-size:14.5px;font-weight:900;line-height:1.5;margin-bottom:3px}
+.why-ours small,.why-them small{display:block;font-size:11.5px;line-height:1.6;margin-top:4px;color:#9fb5a5}
+.why-ours small{color:#c8d8ca}
+.why-tag{display:none}
+.why-note{color:#93a89a;font-size:11.5px;line-height:1.8;margin:16px 0 22px}
+.why-cta{display:flex;flex-wrap:wrap;gap:10px}
+.why-cta .expert-btn{border-radius:10px;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 19px;font-size:14px;font-weight:900;white-space:nowrap;text-align:center}
+.why-cta .expert-btn.primary{background:#e8d29c;color:#14291d}
+.why-cta .expert-btn.secondary{border:1px solid #86a28d;background:transparent;color:#f3f5ef}
+.tm-badges{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 8px}
+.tm-badges span{border:1px solid #b79d63;background:#f7f1e2;color:#4b3a16;border-radius:999px;padding:6px 12px;font-size:11px;font-weight:900;letter-spacing:.02em}
+.master-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:8px 0 6px}
+.ig-link{display:inline-flex;align-items:center;min-height:42px;color:#8b5d1f;font-size:13px;font-weight:900;text-decoration:underline;text-underline-offset:4px}
+.fitting-showcase{margin:6px 0 18px;max-width:420px;border:1px solid #233c2e;border-radius:12px;overflow:hidden;background:#17352a}
+.fitting-showcase img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.fitting-showcase figcaption{display:grid;gap:4px;padding:13px 16px;border-top:1px solid #8b7850}
+.fitting-showcase strong{color:#ead5a4;font:700 12px Georgia,serif;letter-spacing:.12em}
+.fitting-showcase span{color:#e1e5db;font-size:11px;line-height:1.55}
+.done-lead{margin:8px 0 12px}
+.done-actions{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.done-actions .btn{margin:0}
+.done-actions .done-sms{background:#173728!important;color:#fff!important;border:1px solid #173728!important}
+.done-actions .btn.dark{background:#fffdf8!important;color:#173728!important;border:1px solid #b9c9b8!important}
+.copy-toast{display:inline-block;margin:4px 0 0;padding:8px 13px;border-radius:999px;background:#173728;color:#fff;font-size:12px;font-weight:800;line-height:1.5}
+.copy-toast:empty{display:none}
+.done-note{margin:10px 0 0;font-size:12px;color:#5d7164}
+.social-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 4px}
+.social-links a{color:#f0e1b8!important;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){
+  .why-hyram{padding:44px 0 40px}
+  .why-head h2{font-size:28px}
+  .why-headrow{display:none}
+  .why-row{grid-template-columns:1fr;padding:14px 14px 10px;gap:6px}
+  .why-row>span{padding:0}
+  .why-label{background:none;padding:0 0 2px!important;color:#e8d29c!important;font-size:12px;letter-spacing:.08em}
+  .why-them,.why-ours{border-left:0;border-radius:9px;padding:10px 12px!important}
+  .why-them{background:#10261a;border:1px solid #264233}
+  .why-ours{background:#173624;border:1px solid #3a5c45}
+  .why-tag{display:inline-block;margin-right:7px;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:900;letter-spacing:.05em;vertical-align:1px;background:#2b4a38;color:#d8c18a}
+  .why-ours .why-tag{background:#e8d29c;color:#14291d}
+  .why-cta{display:grid;grid-template-columns:1fr;gap:8px}
+  .why-cta .expert-btn{width:100%;white-space:normal;font-size:13px}
+  .fitting-showcase{max-width:100%}
+  .done-actions .btn{width:100%;text-align:center}
+}
+
+/* Mobile booking search: keep the search button beside the input without viewport overflow. */
+#bookingClubs #ccRun{width:auto!important;min-width:72px;flex:0 0 auto;padding-left:18px;padding-right:18px}
+#bookingClubs #ccSearch{min-width:0;flex:1 1 auto}
+
+#master-fitter .expert-master-grid{align-items:start}
