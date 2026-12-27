@@ -30,7 +30,7 @@ if(endpoint){root.querySelector('#hc-mode').textContent='AI 연결 설정';root.
 var topics={
  club:{title:'클럽 추천',text:'사용 목적(비거리·방향성), 구력, 원하는 클럽 종류와 예산을 알려주시면 상담 방향을 안내할게요. 실제 재고와 가격은 직원이 확인해 드립니다.',url:'catalog.html',label:'클럽 둘러보기'},
  fitting:{title:'HYRAM 직접 피팅 상담',text:'TrackMan 4 실측 데이터로 탄도·스핀·캐리를 확인해 김준용 마스터 피터가 직접 상담합니다. 지도 경력 7년을 바탕으로 스윙과 장비를 함께 살펴보며, 기본 상담은 무료이며 실제 작업·부품 비용은 별도 안내합니다. 사용 클럽, 샤프트, 구질 고민을 준비해 주세요.',url:'index.html?service=fitting#reserve',label:'HYRAM 피팅 직접 문의'},
- lesson:{title:'골프 레슨',text:'박형규 투어프로 월 레슨은 300,000원, 주 2~3회, 회당 60분이며 연습장 이용료는 별도입니다. 월 총횟수·5주차·보강은 결제 전 확정합니다. 일정은 공식 카카오톡에서 상담하세요. 공개 오픈채팅에는 연락처 등 개인정보를 올리지 마세요.',url:'https://open.kakao.com/o/gaQIRfSi',label:'공식 카카오톡 레슨 상담'},
+ lesson:{title:'골프 레슨',text:'KPGA 정회원 2348 박형규 투어프로 월 레슨은 300,000원, 주 2~3회, 회당 60분이며 연습장 이용료는 별도입니다. 월 총횟수·5주차·보강은 결제 전 확정합니다. 일정은 공식 카카오톡에서 상담하세요. 공개 오픈채팅에는 연락처 등 개인정보를 올리지 마세요.',url:'https://open.kakao.com/o/gaQIRfSi',label:'공식 카카오톡 레슨 상담'},
  used:{title:'중고클럽 · 보상판매',text:'브랜드, 모델, 샤프트, 상태를 확인한 뒤 매입·보상판매 가능 여부를 상담해요. 사진과 최종 감정은 담당자 확인이 필요합니다.',url:'catalog.html',label:'TRADE & CARE 보기'},
  booking:{title:'골프장 · 스크린 부킹',text:'희망 지역·인원·날짜를 정한 뒤 공식 외부 부킹 서비스에서 티타임을 확인할 수 있어요. HYRAM 내 실시간 티타임 조회나 예약 확정, 키오스크 자동 접수는 아직 연결되지 않았습니다.',url:'index.html#bookingClubs',label:'부킹 상담 작성'},
  member:{title:'회원 혜택',text:'SILVER 월 9,900원, GOLD 월 29,900원, PREMIUM·VIP 요금 문의입니다. 등급별 클럽 할인·정기 점검·레슨 할인·TRADE-IN 우선 혜택이 다릅니다. 클럽은 일반 판매 20% 할인과 회원 할인(실버 5%/골드 10%/프리미엄 15%) 중 고객에게 더 유리한 한 가지만 적용해요. 중복 할인은 안 되며, 일반 할인 20% 대상 클럽은 세 등급의 최종 구매가격이 같을 수 있어요. VIP는 별도 협의하고, 상품의 기준가·실제 할인 적용 여부는 담당자가 확인합니다. 멤버십 가입은 1:1 상담으로 안내합니다.',url:'index.html#membership',label:'멤버십 사전 신청'},
@@ -121,7 +121,7 @@ form.addEventListener('submit',async function(e){
  var message=input.value.trim();if(!message)return;
  input.value='';append(message,'user');
  if(/(운영시간|영업시간|몇시|몇 시|상담시간)/.test(message)){append('상담 접수 안내는 매일 22:00까지입니다. 실제 방문·레슨은 사전 예약제이며 답변 시간은 운영 상황에 따라 달라질 수 있습니다.','bot',{url:'faq.html',label:'방문·운영 안내'});return;}
- if(/(위치|주소|찾아가|어디에|어디야)/.test(message)){append('레슨 안내 장소는 SG GOLF Field 명지스크린, 부산 강서구 명지국제8로10번길 38 플러스시네마 6층 610호입니다. 사업자등록 주소와는 별도이며 방문 전 일정을 확인해 주세요.','bot',{url:'lesson.html#lesson-place',label:'레슨 장소 확인'});return;}
+ if(/(위치|주소|찾아가|어디에|어디야)/.test(message)){append('레슨 안내 장소는 SG GOLF Field 명지스크린, 부산 강서구 명지국제8로10번길 38 플러스시네마(CGV) 6층 610호입니다. 사업자등록 주소와는 별도이며 방문 전 일정을 확인해 주세요.','bot',{url:'lesson.html#lesson-place',label:'레슨 장소 확인'});return;}
  if(/(결제방법|결제는|계좌이체|온라인결제|카드결제)/.test(message)){append('상담 후 거래 조건과 계좌이체·현장 결제 등 가능한 방법을 안내합니다. 카드정보는 이 채팅창에 입력하지 마세요.','bot',{url:'faq.html',label:'결제 안내 확인'});return;}
  if(/(자주 묻|faq|질문 목록|전체 안내)/i.test(message)){var ft=topics.faq;append(ft.text,'bot',{url:ft.url,label:ft.label});return;}
  if(/환불|취소|해지/.test(message)){append('박형규 프로 레슨은 실제 결제액에서 계약 회당 레슨비 × 실제 수강 회차를 차감한 잔액을 반환합니다. 회당 금액은 결제액 ÷ 계약 총횟수로 정하며 별도 위약금은 없습니다. 연습장 이용료는 별도 계약 기준입니다. 법정 권리를 우선합니다.','bot',{url:'refund.html#service',label:'환불 기준 확인'});return;}
