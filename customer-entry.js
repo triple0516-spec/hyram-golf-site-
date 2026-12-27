@@ -25,9 +25,9 @@
     if (brand) {
       const logo = document.createElement('img');
       logo.className = 'customer-brand-logo site-brand-mark hyram-brand-logo';
-      logo.src = 'images/hyram-signature-lux.svg?v=20261227-luxury';
+      logo.src = 'images/hyram-signature-lux.svg?v=20261227-luxury2';
       logo.alt = '하이람골프 · HYRAM GOLF';
-      logo.width = 290; logo.height = 80;
+      logo.width = 300; logo.height = 80;
       brand.replaceChildren(logo);
       brand.setAttribute('aria-label', '하이람골프 홈');
     }
