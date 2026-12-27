@@ -25,9 +25,9 @@
     if (brand) {
       const logo = document.createElement('img');
       logo.className = 'customer-brand-logo site-brand-mark hyram-brand-logo';
-      logo.src = 'images/hyram-signature-light.svg?v=20261210-brand';
+      logo.src = 'images/hyram-signature-lux.svg?v=20261227-luxury';
       logo.alt = '하이람골프 · HYRAM GOLF';
-      logo.width = 200; logo.height = 55;
+      logo.width = 290; logo.height = 80;
       brand.replaceChildren(logo);
       brand.setAttribute('aria-label', '하이람골프 홈');
     }
@@ -37,7 +37,7 @@
   const heroActions = hero.querySelector('.expert-actions');
   if (heroActions) {
     // Replacing the links also removes the old per-link service-prefill listener.
-    renderStatic(heroActions, `<a class="expert-btn primary" href="#customer-consult">무료 피팅 상담 시작하기 ↗</a><a class="expert-btn secondary" href="${shop}">클럽 둘러보기 →</a>`);
+    renderStatic(heroActions, `<a class="expert-btn primary" href="#customer-consult">무료 피팅 상담 시작</a><a class="expert-btn secondary" href="${shop}">클럽 라인업 보기</a>`);
   }
   const summary = hero.querySelector('.expert-summary');
   if (summary) summary.textContent = 'TrackMan 4로 탄도·스핀·캐리를 실측하고, 마스터 피터 김준용이 스윙에 맞는 클럽을 진단합니다. 피팅 상담은 무료입니다.';
