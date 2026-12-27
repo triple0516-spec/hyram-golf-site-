@@ -33,7 +33,7 @@
     });
     const names = document.getElementById('ccName');
     if (region.value && names?.disabled) {
-      document.getElementById('ccDetails').textContent = '이 지역의 골프장 목록은 준비 중입니다. 골프장명을 직접 입력해 문의해 주세요.';
+      document.getElementById('ccDetails').textContent = '이 지역은 골프장명을 직접 입력해 문의해 주세요.';
     }
   };
   if (region) { region.addEventListener('change', updateRegions); updateRegions(); }
@@ -46,7 +46,7 @@
     const hint = document.createElement('p');
     hint.className = 'hyram-form-hint';
     hint.id = 'hyram-local-draft';
-    hint.textContent = '입력 내용은 이 화면에서 초안을 확인하는 데만 사용됩니다. 작성만으로 접수되거나 저장되지 않으며, 그룹 오픈채팅에는 개인정보를 보내지 마세요.';
+    hint.textContent = '입력 내용은 상담 문자·전화·카카오톡을 준비하는 데만 사용되며 사이트에 저장되지 않습니다. 전송은 고객님이 직접 하시게 됩니다.';
     form.prepend(hint);
     form.setAttribute('aria-describedby', hint.id);
     const done = document.getElementById('done');

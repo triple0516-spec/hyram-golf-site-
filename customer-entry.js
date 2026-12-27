@@ -37,10 +37,10 @@
   const heroActions = hero.querySelector('.expert-actions');
   if (heroActions) {
     // Replacing the links also removes the old per-link service-prefill listener.
-    renderStatic(heroActions, `<a class="expert-btn primary" href="#customer-consult">상담 시작하기 ↗</a><a class="expert-btn secondary" href="${shop}">클럽 둘러보기 →</a>`);
+    renderStatic(heroActions, `<a class="expert-btn primary" href="#customer-consult">무료 피팅 상담 시작하기 ↗</a><a class="expert-btn secondary" href="${shop}">클럽 둘러보기 →</a>`);
   }
   const summary = hero.querySelector('.expert-summary');
-  if (summary) summary.textContent = '현재 사용 중인 클럽과 자주 나오는 구질을 알려주세요. 피팅, 1:1 레슨, 신품·중고 클럽을 상담합니다.';
+  if (summary) summary.textContent = 'TrackMan 4로 탄도·스핀·캐리를 실측하고, 마스터 피터 김준용이 스윙에 맞는 클럽을 진단합니다. 피팅 상담은 무료입니다.';
   const homeStart = hero.querySelector('[data-customer-start]');
   if (homeStart) homeStart.href = '#customer-start';
   const headerTalk = document.querySelector('header .talk');
@@ -93,8 +93,9 @@
   renderStatic(consult, `
     <div class="customer-wrap customer-consult-grid">
       <div class="customer-consult-copy"><h2 id="customer-consult-title">피팅·레슨 문의</h2>
-        <p>피팅은 현재 클럽과 자주 나오는 구질을, 레슨은 구력과 희망 일정을 알려주시면 상담에 도움이 됩니다.</p>
+        <p>TrackMan 4 실측 데이터 기반 피팅 상담은 무료입니다. 피팅은 현재 클럽과 자주 나오는 구질을, 레슨은 구력과 희망 일정을 알려주시면 상담에 도움이 됩니다.</p>
         <a class="customer-phone" href="tel:01096958222">대표 상담 전화 <span>010-9695-8222</span></a>
+        <a class="customer-phone customer-ig" href="https://www.instagram.com/jyk_00111/" target="_blank" rel="noopener noreferrer">인스타그램 @jyk_00111 <span>↗</span></a>
       </div>
       <div class="customer-form-panel">
         <form id="customer-form">
@@ -106,13 +107,15 @@
           <button class="customer-primary" type="submit">상담 내용 준비하기 <span aria-hidden="true">→</span></button>
         </form>
         <div id="customer-draft-panel" hidden>
-          <label for="customer-draft">카카오톡에 보낼 내용</label>
+          <label for="customer-draft">문자·카카오톡에 보낼 내용</label>
           <textarea id="customer-draft" readonly rows="5"></textarea>
-          <button id="customer-copy" class="customer-secondary" type="button">내용 복사하기</button>
+          <a id="customer-sms" class="customer-primary" href="sms:01096958222">문자 상담 바로 보내기</a>
+          <button id="customer-copy" class="customer-secondary" type="button">상담 내용 복사하기</button>
+          <a id="customer-tel" class="customer-secondary" href="tel:01096958222">전화 상담 010-9695-8222</a>
           <a class="customer-primary customer-chat" href="${kakao}" target="_blank" rel="noopener noreferrer">카카오톡 열고 직접 보내기 ↗</a>
         </div>
         <p id="customer-status" class="customer-status" role="status" aria-live="polite"></p>
-        <p class="customer-help customer-disclosure">작성한 내용은 카카오톡 그룹 오픈채팅에서 직접 보내야 전달됩니다. 방문 일정은 상담 후 확정됩니다.</p>
+        <p class="customer-help customer-disclosure">작성한 내용은 문자·전화·카카오톡 중 편한 방법으로 직접 보내야 전달됩니다. 사이트에는 저장되지 않으며, 방문 일정은 상담 후 확정됩니다.</p>
       </div>
     </div>`);
   const oldConsult = document.getElementById('reserve');
@@ -140,7 +143,8 @@
     event.preventDefault();
     draft.value = `[하이람골프 상담 문의]\n상담 주제: ${kind.value}\n${message.value.trim() || '상담 가능한 내용과 이용 방법을 알고 싶어요.'}`;
     panel.hidden = false;
-    status.textContent = '내용을 준비했어요. 복사한 뒤 카카오톡에서 직접 보내주세요. 아직 접수된 상태는 아니에요.';
+    document.getElementById('customer-sms').href = 'sms:01096958222?body=' + encodeURIComponent(draft.value);
+    status.textContent = '내용을 준비했어요. 문자·전화·카카오톡 중 편한 방법으로 직접 보내주세요. 아직 접수된 상태는 아니에요.';
     draft.focus({preventScroll: true});
   });
   document.getElementById('customer-copy').addEventListener('click', async () => {
@@ -149,11 +153,11 @@
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(value);
       if (panel.hidden || draft.value !== value) return;
-      status.textContent = '복사했어요. 카카오톡을 열어 붙여넣고 직접 보내주세요. 아직 접수된 상태는 아니에요.';
+      status.textContent = '복사했어요. 문자·카카오톡에 붙여넣어 보내주세요. 아직 접수된 상태는 아니에요.';
     } catch (_) {
       if (panel.hidden || draft.value !== value) return;
       draft.focus(); draft.select();
-      status.textContent = '자동 복사가 제한됐어요. 위 내용을 길게 누르거나 선택해 직접 복사한 뒤 카카오톡에 보내주세요.';
+      status.textContent = '자동 복사가 제한됐어요. 위 내용을 길게 누르거나 선택해 직접 복사한 뒤 카카오톡이나 문자에 보내주세요.';
     }
   });
   // Current public home keeps its existing detailed reservation form available.
