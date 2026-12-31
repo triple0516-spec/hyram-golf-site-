@@ -10,8 +10,8 @@
   --lux-forest:#0c1813;
   --lux-surface:#111f19;
   --lux-surface-2:#0e1a15;
-  --lux-line:rgba(216,184,122,.16);
-  --lux-line-2:rgba(216,184,122,.32);
+  --lux-line:rgba(236,226,206,.11);
+  --lux-line-2:rgba(236,226,206,.22);
   --lux-line-soft:rgba(255,255,255,.07);
   --lux-text:#f4f1ea;
   --lux-muted:#a7b1aa;
@@ -23,7 +23,7 @@
   --lux-serif:"Gowun Batang","Playfair Display","Noto Serif KR","Noto Serif CJK KR",Georgia,"Times New Roman",serif;
   --lux-sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;
   --lux-ease:cubic-bezier(.2,.7,.2,1);
-  --lux-gold-btn:linear-gradient(135deg,#eed9a8 0%,#d8b87a 48%,#c09a54 100%);
+  --lux-gold-btn:linear-gradient(180deg,#d7be88 0%,#c4a76e 100%);
   color-scheme:dark!important;
 }
 
@@ -1608,4 +1608,317 @@ html body .ra-note a{color:var(--lux-gold-2)!important;text-decoration:none;bord
 @media print{
   html body{background:#fff!important;color:#000!important}
   html body .expert-header,html body .hyram-menu-toggle,html body .customer-mobile,html body #hyram-concierge-root,html body .hyram-skip{display:none!important}
+}
+
+/* ==========================================================================
+   LUXURY NATURAL POLISH (2026-12-31)
+   Restrained matte champagne, hairline rules, gallery matting for photos,
+   calmer rhythm. Loaded last on purpose; every rule scopes to `html body`
+   so it layers over the studio-luxury base above.
+   ========================================================================== */
+:root{
+  --lux-rule:rgba(236,226,206,.11);
+  --lux-rule-2:rgba(236,226,206,.22);
+  --lux-rule-soft:rgba(236,226,206,.06);
+  --lux-champagne:#d7be88;
+  --lux-champagne-soft:#e6d3a8;
+  --lux-btn-ink:#161a12;
+  --lux-mat-top:#101a15;
+  --lux-mat-bottom:#0a120e;
+}
+
+/* ---------- 1. Typography: Korean-first, balanced, gentle tracking ---------- */
+html body h1,html body h2,html body h3{word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
+html body .hero.expert-hero .expert-copy h1{
+  font-size:clamp(42px,4.9vw,68px)!important;line-height:1.18!important;
+  letter-spacing:-.02em!important;margin:0 0 24px!important;
+}
+html body .hero.expert-hero .expert-copy h1 em{color:var(--lux-champagne-soft)!important}
+html body .why-head h2 em,html body #lesson-pro h2 em{color:var(--lux-champagne-soft)!important}
+html body .hero.expert-hero .expert-headline{
+  font-size:13.5px!important;letter-spacing:.06em!important;margin:0 0 20px!important;color:#cbb287!important;
+}
+html body .hero.expert-hero .expert-summary{font-size:15.5px!important;line-height:1.9!important;color:#b3bdb6!important}
+html body .why-kicker,html body .lesson-pro-kicker,html body .warranty-kicker,html body .expert-label,
+html body .real-archive .ra-head .gold,html body .lesson-pro-bio-heading,html body .page-lesson .overline,
+html body .page-faq .kicker,html body .page-catalog .hero .wrap > div:first-child,
+html body .page-catalog .care-heading .gold,html body .page-refund .eyebrow{
+  letter-spacing:.09em!important;font-weight:600!important;
+}
+html body .why-head h2{font-size:clamp(30px,3.4vw,44px)!important;line-height:1.3!important;letter-spacing:-.015em!important}
+html body #lesson-pro h2{font-size:clamp(30px,3.5vw,46px)!important;line-height:1.28!important;letter-spacing:-.015em!important}
+html body #master-fitter h2{font-size:clamp(28px,3.3vw,42px)!important;line-height:1.3!important;letter-spacing:-.015em!important}
+html body .sec h2{letter-spacing:-.015em!important;line-height:1.32!important}
+html body .lesson-pro p,html body .expert-master p{letter-spacing:0}
+
+/* ---------- 2. Matte champagne buttons (no yellow glow) ---------- */
+html body .btn,
+html body .expert-account a.expert-contact,
+html body .hero.expert-hero .expert-actions .expert-btn.primary,
+html body .why-cta .expert-btn.primary,
+html body .lesson-pro-main,
+html body.customer-entry-enabled .customer-primary,
+html body .ra-filter.is-active,html body .ra-filter[aria-pressed="true"],
+html body .region-chip.active,
+html body #membership .tier-vip button,html body #membership .tier-vip .tier-badge,
+html body.page-faq .button:not(.alt),html body.page-refund .policy a.cta,
+html body.page-404 .hyram-error nav a:first-child,html body.page-auth button,
+html body .done-actions .done-sms,
+html body.customer-entry-enabled .customer-mobile .customer-mobile-main{
+  background:var(--lux-gold-btn)!important;
+  color:var(--lux-btn-ink)!important;
+  border:1px solid rgba(255,248,232,.2)!important;
+  box-shadow:inset 0 1px 0 rgba(255,250,238,.2),0 1px 2px rgba(0,0,0,.5)!important;
+  text-shadow:none!important;filter:none;
+}
+html body .btn:hover,
+html body .expert-account a.expert-contact:hover,
+html body .hero.expert-hero .expert-actions .expert-btn.primary:hover,
+html body .why-cta .expert-btn.primary:hover,
+html body .lesson-pro-actions a.lesson-pro-main:hover,
+html body .ra-filter.is-active:hover,html body .ra-filter[aria-pressed="true"]:hover,
+html body .region-chip.active:hover,
+html body #membership .tier-vip button:hover,
+html body.page-faq .button:not(.alt):hover,
+html body.page-auth button:hover{
+  box-shadow:inset 0 1px 0 rgba(255,250,238,.26),0 4px 12px rgba(0,0,0,.42)!important;
+  filter:brightness(1.045);
+}
+html body .btn.dark,
+html body .hero.expert-hero .expert-actions .expert-btn.secondary,
+html body .why-cta .expert-btn.secondary,
+html body .lesson-pro-secondary,
+html body.customer-entry-enabled .customer-secondary,
+html body.page-faq .button.alt,
+html body.page-refund .policy a.cta + a.cta,
+html body .done-actions .btn.dark{
+  background:rgba(255,255,255,.02)!important;color:var(--lux-text)!important;
+  border:1px solid var(--lux-rule-2)!important;box-shadow:none!important;filter:none;
+}
+html body .btn.dark:hover,
+html body .hero.expert-hero .expert-actions .expert-btn.secondary:hover,
+html body .why-cta .expert-btn.secondary:hover,
+html body .lesson-pro-secondary:hover,
+html body.customer-entry-enabled .customer-secondary:hover,
+html body.page-faq .button.alt:hover,
+html body.page-refund .policy a.cta + a.cta:hover,
+html body .done-actions .btn.dark:hover{
+  background:rgba(255,255,255,.055)!important;border-color:rgba(236,226,206,.42)!important;box-shadow:none!important;
+}
+
+/* ---------- 3. Quieter chips (accent stays on primary/active only) ---------- */
+html body .lesson-pro-tags span,html body .tm-badges span{
+  border:1px solid var(--lux-rule-2)!important;background:rgba(255,255,255,.022)!important;
+  color:#d6cfbf!important;font-weight:500!important;letter-spacing:.01em!important;
+  font-size:12px!important;padding:7px 14px!important;
+}
+html body.page-catalog .product .warranty{background:transparent!important;border-color:var(--lux-rule-2)!important;color:#c9c1ae!important}
+html body #membership .tier-badge{
+  border:1px solid var(--lux-rule-2)!important;background:transparent!important;color:#c9c1ae!important;
+  letter-spacing:.06em!important;font-size:11px!important;font-weight:600!important;padding:5px 11px!important;margin-bottom:16px!important;
+}
+
+/* ---------- 4. Hero: gallery-matted TSR2 frame (no stacked labels) ---------- */
+html body .hero.expert-hero .expert-visual{
+  max-width:470px!important;padding:14px 14px 0!important;
+  border:1px solid var(--lux-rule-2)!important;border-radius:4px!important;
+  background:linear-gradient(180deg,var(--lux-mat-top) 0%,var(--lux-mat-bottom) 100%)!important;
+  box-shadow:0 34px 70px rgba(0,0,0,.5)!important;
+}
+html body .hero.expert-hero .expert-visual:after{content:none!important;display:none!important}
+html body .hero.expert-hero .expert-visual-eyebrow{display:none!important}
+html body .hero.expert-hero .expert-visual img{aspect-ratio:1/1!important;border-radius:2px!important}
+html body .hero.expert-hero .expert-visual figcaption{
+  display:block!important;margin:0!important;padding:15px 2px 17px!important;text-align:left!important;
+}
+html body .hero.expert-hero .expert-visual figcaption strong{
+  display:block!important;font:600 14px/1.4 var(--lux-serif)!important;letter-spacing:.01em!important;color:var(--lux-text)!important;
+}
+html body .hero.expert-hero .expert-visual figcaption span{
+  display:block!important;margin-top:4px;font:400 11.5px/1.5 var(--lux-sans)!important;letter-spacing:.01em!important;
+  color:var(--lux-muted)!important;white-space:normal!important;text-align:left!important;
+}
+html body .hero.expert-hero .expert-highlights{border-top:1px solid var(--lux-rule)!important;padding-top:20px!important}
+html body .hero.expert-hero .expert-highlights>div{border-left:1px solid var(--lux-rule)!important}
+html body .hero.expert-hero .expert-highlights strong{
+  font:600 13px/1.4 var(--lux-sans)!important;letter-spacing:.02em!important;color:var(--lux-text)!important;white-space:normal!important;
+}
+html body .hero.expert-hero .expert-highlights span{font-size:11.5px!important;color:#97a29b!important;margin-top:5px!important}
+html body .hero.expert-hero .expert-hero-credit{
+  border-top:1px solid var(--lux-rule-soft)!important;color:#87948d!important;
+  font:500 10.5px/1.5 var(--lux-sans)!important;letter-spacing:.1em!important;
+}
+
+/* ---------- 5. Section backdrops: drop the warm haze ---------- */
+html body .why-hyram{
+  background:
+    radial-gradient(700px 420px at 86% 0%,rgba(216,184,122,.06) 0%,rgba(216,184,122,0) 60%),
+    linear-gradient(180deg,#080d0b 0%,#0b1511 100%)!important;
+}
+html body .lesson-pro{
+  background:
+    radial-gradient(640px 420px at 10% 6%,rgba(216,184,122,.05) 0%,rgba(216,184,122,0) 60%),
+    linear-gradient(180deg,#0a1310 0%,#0c1914 50%,#0a1310 100%)!important;
+}
+html body .real-archive{
+  background:
+    radial-gradient(760px 420px at 88% 0%,rgba(216,184,122,.05) 0%,rgba(216,184,122,0) 60%),
+    linear-gradient(180deg,#0a1310 0%,#0b1612 55%,#080d0b 100%)!important;
+}
+
+/* ---------- 6. Card system: calmer radius ---------- */
+html body .card,html body .notice,html body .quick a,
+html body.customer-entry-enabled .customer-path,html body .ra-card,html body .expert-process,
+html body .why-rows,html body #membership .tier,html body .fitting-showcase,
+html body #master-fitter .master-profile,html body.customer-entry-enabled .customer-form-panel,
+html body .why-hyram .warranty-band,html body.page-catalog .product,html body.page-catalog .care-grid article,
+html body.page-catalog .care-bottom,html body.page-faq .qa,html body.page-policies section,
+html body.page-refund .policy,html body.page-lesson .career-grid article,html body.page-lesson .steps,
+html body.page-lesson .venue,html body.page-auth .panel,html body.page-auth .brandpanel{border-radius:14px!important}
+html body .fitting-showcase,html body #master-fitter .master-profile{border-radius:12px!important}
+html body.page-lesson .plan-card{border-radius:16px!important}
+html body.page-catalog .note{border-radius:12px!important}
+html body.customer-entry-enabled .customer-detailed summary{border-radius:14px!important}
+html body.customer-entry-enabled .customer-detailed[open] summary{border-radius:14px 14px 0 0!important}
+html body.customer-entry-enabled .customer-detailed > #reserve{border-radius:0 0 14px 14px!important}
+
+/* ---------- 7. Gallery matted portraits ---------- */
+html body #main-content .lesson-pro-portrait{
+  max-width:340px!important;padding:14px 14px 0!important;border-radius:4px!important;
+  border:1px solid var(--lux-rule-2)!important;
+  background:linear-gradient(180deg,var(--lux-mat-top) 0%,var(--lux-mat-bottom) 100%)!important;
+  box-shadow:0 34px 70px rgba(0,0,0,.5)!important;
+}
+html body #main-content .lesson-pro-portrait .portrait-frame{box-shadow:0 0 0 1px rgba(236,226,206,.14)!important;border-radius:2px!important}
+html body #main-content .lesson-pro-portrait figcaption{
+  border-top:1px solid var(--lux-rule)!important;margin-top:16px!important;padding:16px 4px!important;gap:5px!important;
+}
+html body #main-content .lesson-pro-portrait figcaption strong{
+  font:600 clamp(18px,1.7vw,22px)/1.3 var(--lux-serif)!important;letter-spacing:.03em!important;color:var(--lux-text)!important;
+}
+html body #main-content .lesson-pro-portrait figcaption span{
+  font:400 11px/1.5 var(--lux-sans)!important;letter-spacing:.03em!important;color:#98a39c!important;
+}
+html body.page-lesson .hero-photo{
+  max-width:360px!important;padding:14px 14px 0!important;border-radius:4px!important;
+  border:1px solid var(--lux-rule-2)!important;
+  background:linear-gradient(180deg,var(--lux-mat-top) 0%,var(--lux-mat-bottom) 100%)!important;
+  box-shadow:0 34px 70px rgba(0,0,0,.5)!important;
+}
+html body.page-lesson .hero-photo .portrait-frame{box-shadow:0 0 0 1px rgba(236,226,206,.14)!important;border-radius:2px!important}
+html body.page-lesson .hero-photo-caption{
+  border-top:1px solid var(--lux-rule)!important;margin-top:16px!important;padding:16px 4px!important;gap:5px!important;
+}
+html body.page-lesson .hero-photo-caption span{letter-spacing:.09em!important;color:#cbb287!important}
+html body.page-lesson .hero-photo-caption strong{letter-spacing:.03em!important;color:var(--lux-text)!important}
+
+/* ---------- 8. Master fitter media: three quiet plates, readable captions ---------- */
+html body .master-media{
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.94fr) minmax(0,.94fr)!important;gap:12px!important;
+}
+html body .fitting-gallery{display:contents!important}
+html body #master-fitter .master-profile figcaption{
+  padding:13px 14px 15px!important;gap:4px!important;background:none!important;border-top:1px solid var(--lux-rule)!important;
+}
+html body #master-fitter .master-profile strong{font:600 16px/1.3 var(--lux-serif)!important;letter-spacing:.03em!important;color:var(--lux-text)!important}
+html body #master-fitter .master-profile span{font:400 10.5px/1.5 var(--lux-sans)!important;letter-spacing:.03em!important;color:#98a39c!important}
+html body .fitting-showcase img{flex:1 1 auto!important;min-height:0;aspect-ratio:auto!important;object-fit:cover!important}
+html body .fitting-showcase figcaption{padding:13px 14px 15px!important;gap:4px!important}
+html body .fitting-showcase strong{font:600 14px/1.4 var(--lux-serif)!important;letter-spacing:.01em!important;color:var(--lux-text)!important}
+html body .fitting-showcase span{font-size:11px!important;line-height:1.55!important;color:#98a39c!important}
+
+/* ---------- 9. Real fitting archive: clean photos, quieter captions ---------- */
+html body .ra-photo:after{content:none!important;display:none!important}
+html body .ra-card{background:rgba(255,255,255,.022)!important}
+html body .ra-photo{border-bottom:1px solid var(--lux-rule)!important}
+html body .ra-card figcaption{padding:15px 17px 17px!important;gap:5px!important}
+html body .ra-tag{color:#bfa878!important;letter-spacing:.1em!important;font-weight:600!important;font-size:10.5px!important}
+html body .ra-card strong{font-size:17px!important;line-height:1.4!important;letter-spacing:-.005em!important}
+html body .ra-spec{font-size:12.5px!important;line-height:1.65!important;color:#9aa59e!important}
+html body .ra-filter{min-height:42px!important}
+html body .real-archive .ra-head p{font-size:14px!important;line-height:1.85!important}
+html body .ra-count{color:#bfa878!important;letter-spacing:.04em!important}
+
+/* ---------- 10. Comparison table: calmer gold column, roomier rows ---------- */
+html body .why-rows{
+  box-shadow:0 30px 60px rgba(0,0,0,.28)!important;
+  background:linear-gradient(180deg,rgba(17,31,25,.6) 0%,rgba(10,19,15,.6) 100%)!important;
+}
+html body .why-row{grid-template-columns:200px minmax(0,1fr) minmax(0,1.15fr)!important}
+html body .why-row>span{padding:24px 26px!important;line-height:1.75!important;font-size:13.5px!important}
+html body .why-headrow{background:rgba(255,255,255,.02)!important}
+html body .why-headrow>span{color:#aab4ad!important;font:600 11px/1.4 var(--lux-sans)!important;letter-spacing:.06em!important;padding:14px 26px!important}
+html body .why-headrow .why-us-head{color:var(--lux-gold)!important}
+html body .why-label{font-weight:600!important;letter-spacing:.02em!important}
+html body .why-them{color:#909c95!important}
+html body .why-ours{background:linear-gradient(90deg,rgba(216,184,122,.075) 0%,rgba(216,184,122,.012) 100%)!important;border-left:1px solid rgba(236,226,206,.12)!important}
+html body .why-ours strong{color:#e9d9b6!important;font-size:15px!important}
+html body .why-ours small,html body .why-them small{font-size:12.5px!important;line-height:1.65!important}
+html body .why-ours small{color:#a8b3ac!important}
+html body .why-them small{color:#7f8c85!important}
+html body .why-note{color:#7d8a83!important;margin:18px 0 26px!important}
+
+/* ---------- 11. A/S warranty strip: quiet inset instead of gold card ---------- */
+html body .why-hyram .warranty-band{
+  background:rgba(255,255,255,.022)!important;border:1px solid var(--lux-rule)!important;
+  border-radius:14px!important;box-shadow:none!important;padding:24px 28px!important;
+}
+html body .warranty-text strong{font-size:clamp(17px,1.5vw,20px)!important}
+html body .warranty-label figcaption{font-size:11px!important;color:#87948d!important}
+
+/* ---------- 12. Customer start: tighter cards, quieter numbering ---------- */
+html body.customer-entry-enabled .customer-start{padding:clamp(52px,5.5vw,76px) 0 clamp(46px,5vw,64px)!important}
+html body.customer-entry-enabled .customer-heading{margin-bottom:26px!important}
+html body.customer-entry-enabled .customer-path{padding:24px 24px 22px!important}
+html body.customer-entry-enabled .customer-path:before{
+  margin-bottom:18px;font-size:11px;letter-spacing:.14em!important;color:#bfa878!important;
+}
+html body.customer-entry-enabled .customer-path h3{font-size:20px!important;margin-bottom:8px!important}
+html body.customer-entry-enabled .customer-path p{font-size:13px!important;margin-bottom:18px!important;color:#98a39c!important}
+html body.customer-entry-enabled .customer-path-action{font-size:12px!important;letter-spacing:.04em!important;color:#cbb287!important}
+html body.customer-entry-enabled .customer-path:hover{
+  transform:none!important;background:rgba(255,255,255,.045)!important;border-color:var(--lux-rule-2)!important;
+}
+
+/* ---------- 13. Concierge launcher: quieter gold ---------- */
+#hyram-concierge-root .hc-launcher{
+  background:rgba(10,17,13,.82)!important;border:1px solid rgba(236,226,206,.28)!important;
+  color:#d9cdb2!important;box-shadow:0 10px 26px rgba(0,0,0,.45)!important;
+}
+#hyram-concierge-root .hc-launcher:hover{background:var(--lux-gold-btn)!important;color:var(--lux-btn-ink)!important}
+#hyram-concierge-root .hc-launcher .hc-spark{background:radial-gradient(circle at 35% 30%,#e2d2ab,#b39a68)!important}
+
+/* ---------- 14. Mobile: keep the compact base layout, re-apply polish sizes ---------- */
+@media(max-width:760px){
+  html body .hero.expert-hero .expert-copy h1{font-size:clamp(34px,9.4vw,42px)!important;line-height:1.2!important;margin-bottom:16px!important}
+  html body .hero.expert-hero .expert-headline{font-size:12px!important;letter-spacing:.05em!important;margin-bottom:12px!important}
+  html body .hero.expert-hero .expert-summary{font-size:14.5px!important;line-height:1.8!important;margin-bottom:20px!important}
+  html body .hero.expert-hero .expert-highlights strong{font-size:12px!important}
+  html body .hero.expert-hero .expert-highlights span{font-size:11px!important}
+  html body .hero.expert-hero .expert-hero-credit{font-size:9px!important}
+  html body .why-head h2{font-size:27px!important}
+  html body .why-row{grid-template-columns:1fr!important;padding:18px 16px 14px!important;gap:9px!important}
+  html body .why-row>span{padding:0!important}
+  html body .why-hyram .warranty-band{padding:22px 20px!important}
+  html body.customer-entry-enabled .customer-path{padding:18px 15px 16px!important}
+  html body.customer-entry-enabled .customer-path:before{margin-bottom:14px}
+  html body.customer-entry-enabled .customer-path h3{font-size:17px!important}
+  html body.customer-entry-enabled .customer-path p{font-size:12px!important;margin-bottom:14px!important}
+
+  html body .hero.expert-hero .hero-mobile-media{
+    padding:10px 10px 0!important;border-radius:4px!important;border:1px solid var(--lux-rule-2)!important;
+    background:linear-gradient(180deg,var(--lux-mat-top) 0%,var(--lux-mat-bottom) 100%)!important;
+    box-shadow:0 22px 44px rgba(0,0,0,.45)!important;
+  }
+  html body .hero.expert-hero .hero-mobile-media:after{content:none!important;display:none!important}
+  html body .hero.expert-hero .hero-mobile-media img{aspect-ratio:4/3!important;object-position:center 42%!important;border-radius:2px!important}
+  html body .hero.expert-hero .hero-mobile-media figcaption{
+    position:static!important;display:flex!important;justify-content:space-between!important;align-items:baseline!important;
+    gap:10px!important;padding:11px 2px 13px!important;
+  }
+  html body .hero.expert-hero .hero-mobile-media figcaption b{font:600 13.5px/1.3 var(--lux-serif)!important;letter-spacing:.01em!important;color:var(--lux-text)!important}
+  html body .hero.expert-hero .hero-mobile-media figcaption span{font:400 11px/1.4 var(--lux-sans)!important;letter-spacing:.01em!important;color:var(--lux-muted)!important}
+}
+@media(max-width:560px){
+  html body .master-media{grid-template-columns:1fr!important}
 }
