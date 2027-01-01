@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-27",
+  "version": "2027-01-02",
   "source": "HYRAM GOLF owner-approved FAQ and site policies",
   "disclaimer": "Preapproved answers only; no real-time stock, tee-time, order or payment claims",
   "entries": [
@@ -83,6 +83,24 @@
       "answer": "박형규 프로 월 레슨비는 300,000원입니다. 주 2~3회, 회당 60분 기준이고 연습장 이용료는 별도입니다. 월 실제 총횟수·5주차·보강 일정은 결제 전 상담으로 확정합니다.",
       "url": "lesson.html#lesson-plan",
       "label": "레슨 요금·조건 확인"
+    },
+    {
+      "id": "visitlesson",
+      "title": "출장 레슨 안내",
+      "triggers": [
+        "출장 레슨",
+        "출장레슨",
+        "출장 레슨 비용",
+        "출장 레슨 가격",
+        "출장 레슨 얼마",
+        "출장 수업",
+        "방문 레슨",
+        "찾아가는 레슨",
+        "출장"
+      ],
+      "answer": "김준용 레슨프로의 출장 레슨은 1회 60분 기준으로 1회 90,000원 · 5회 425,000원(회당 85,000원) · 10회 750,000원(회당 75,000원)으로 확정 안내합니다. 출장 가능 지역·요일·시간대는 상담 후 확정됩니다. 그 외 원내 1:1 레슨·피팅 프로그램 요금은 상담 시 안내합니다.",
+      "url": "lesson.html#visit-lesson",
+      "label": "출장 레슨 안내 보기"
     },
     {
       "id": "lessonbooking",

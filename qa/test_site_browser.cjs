@@ -84,7 +84,7 @@ try{
   const faqResp=await page.goto(base+'faq.html',{waitUntil:'networkidle'});
   if(!faqResp || !faqResp.ok())throw Error('FAQ page HTTP error @'+width);
   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('FAQ horizontal overflow @'+width);
-  if(await page.locator('details.qa').count()!==15)throw Error('FAQ must contain 15 answers');
+  if(await page.locator('details.qa').count()!==16)throw Error('FAQ must contain 16 answers');
   const memberFaq=page.locator('details.qa').nth(5);
   await memberFaq.locator('summary').click();
   if(!(await memberFaq.locator('p').innerText()).includes('중복 할인은 불가합니다'))throw Error('FAQ membership discount rule missing');
@@ -95,7 +95,7 @@ try{
   await page.screenshot({path:path.join('qa/screenshots',width+'-faq-open.png')});
   await faq.locator('summary').click();
   if(await faq.evaluate(el=>el.open))throw Error('FAQ accordion did not close');
-  console.log('PASS FAQ 15 answers and toggles @'+width+'px');
+  console.log('PASS FAQ 16 answers and toggles @'+width+'px');
   // Stub the SDK: browser QA must never email an actual person or assume an
   // owner account exists. These tests prove public config and fail-closed UI.
   await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/+esm',route=>route.fulfill({
