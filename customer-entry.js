@@ -123,6 +123,12 @@
 
   const kind = document.getElementById('customer-kind');
   const message = document.getElementById('customer-message');
+  // Catalog '이 상품 문의' handoff: keep the short consult form in step with the prefilled detailed form.
+  const legacyMemo = document.getElementById('memo');
+  if (legacyMemo && legacyMemo.value.trim().startsWith('문의 상품:')) {
+    kind.value = '클럽 구매';
+    message.value = legacyMemo.value.trim();
+  }
   const draft = document.getElementById('customer-draft');
   const panel = document.getElementById('customer-draft-panel');
   const status = document.getElementById('customer-status');

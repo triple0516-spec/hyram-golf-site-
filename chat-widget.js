@@ -68,6 +68,7 @@ function lookupKnowledge(question){
     if(item.id==='membershipdiscount' && /(할인|20%|회원가|중복)/.test(normalized) && /(멤버|회원|골드|실버|프리미엄|vip|20%)/.test(normalized))score+=15;
     if(item.id==='lessonrefund' && /(환불|취소|해지)/.test(normalized) && /(레슨|수강|회차|위약금|미수강)/.test(normalized))score+=15;
     if(item.id==='lessonprice' && /(가격|금액|비용|얼마|레슨비)/.test(normalized)&&/(레슨|수업|강습)/.test(normalized))score+=8;
+    if(item.id==='visitlesson' && /출장/.test(normalized))score+=20;
     results.push({item:item,score:score});
   });
   results.sort(function(a,b){return b.score-a.score});
